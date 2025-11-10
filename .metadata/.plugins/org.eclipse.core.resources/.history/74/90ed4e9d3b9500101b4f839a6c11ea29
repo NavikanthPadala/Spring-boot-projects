@@ -1,0 +1,8 @@
+package com.practice.springcloud.restclient;
+
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient("patientregistrationservice")
+public interface PatientRestclient {
+
+}

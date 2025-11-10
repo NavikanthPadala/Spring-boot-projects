@@ -1,0 +1,63 @@
+package com.practice.springcloud.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.practice.springcloud.entities.Doctor;
+import com.practice.springcloud.services.DoctorService;
+
+@RestController
+@RequestMapping("/doctors")
+public class DoctorController {
+	@Autowired
+	private DoctorService doctorService;
+	
+	
+	
+	public DoctorService getDoctorService() {
+		return doctorService;
+	}
+
+	public void setDoctorService(DoctorService doctorService) {
+		this.doctorService = doctorService;
+	}
+
+	@GetMapping("/")
+	public List<Doctor> findAllEntries() {
+		List<Doctor> patients=doctorService.findAll();
+		return patients;
+	}
+	
+	@PostMapping("/")
+	public Doctor insertDoctor(@RequestBody Doctor patient) {
+		Doctor savedDoctor = doctorService.save(patient);
+		return savedDoctor;
+	}
+	
+	@PutMapping("/")
+	public Doctor updateDoctor(@RequestBody Doctor patient) {
+		Doctor updateDoctor= doctorService.update(patient);
+		return updateDoctor;
+	}
+	
+	@GetMapping("/{id}")
+	public Doctor getDoctor(@PathVariable("id") long id) {
+		Doctor patient= doctorService.findById(id);
+		return patient;
+	}
+	@DeleteMapping("/{id}")
+	public void deleteDoctor(@PathVariable("id") long id) {
+		Doctor patient=doctorService.findById(id);
+		doctorService.delete(patient);
+		
+	}
+}

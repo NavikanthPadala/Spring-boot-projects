@@ -1,0 +1,44 @@
+package com.practice.spring.mydiaryrestapi.controllers;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.practice.spring.mydiaryrestapi.entities.Entry;
+import com.practice.spring.mydiaryrestapi.services.EntryService;
+
+@RestController
+public class EntryController {
+	@Autowired
+	private EntryService entryService;
+	
+	
+	public EntryService getEntryService() {
+		return entryService;
+	}
+
+
+	public void setEntryService(EntryService entryService) {
+		this.entryService = entryService;
+	}
+
+
+	@GetMapping("/entries/")
+	public List<Entry> findAllEntries() {
+		
+		List<Entry> entries=entryService.findAll();
+		return entries;
+	}
+	
+	@PostMapping("/entries/")
+	public Entry insertEntry(@RequestBody Entry entry) {
+		Entry entry1 = entryService.saveEmp(entry);
+		return entry1;
+	}
+	
+}

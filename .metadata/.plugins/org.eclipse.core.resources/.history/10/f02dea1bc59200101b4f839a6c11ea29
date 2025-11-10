@@ -1,0 +1,8 @@
+package com.practice.spring.mydiaryrestapi.security;
+
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class SecurityConfig {
+
+}

@@ -1,0 +1,5 @@
+package com.practice.jwt.business;
+
+public interface UserService {
+
+}

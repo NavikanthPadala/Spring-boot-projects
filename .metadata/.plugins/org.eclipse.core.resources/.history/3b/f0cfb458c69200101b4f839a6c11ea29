@@ -1,0 +1,20 @@
+package com.practice.spring.mydiaryrestapi.security;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+
+@Configuration
+public class SecurityConfig {
+	@Bean
+	public InMemoryUserDetailsManager userDetailsUDM() {
+		
+		UserDetails user1=User.builder().username("user1").password("user1").roles("MANAGER","EMPLOYEE").build();
+		UserDetails user2=User.builder().username("user2").password("user2").roles("ADMIN","EMPLOYEE").build();
+		UserDetails user3=User.builder().username("user2").password("user2").roles("EMPLOYEE").build();
+		InMemoryUserDetailsManager imudm= new InMemoryUserDetailsManager(user1,user2,user3);
+		return imudm;
+	}
+}

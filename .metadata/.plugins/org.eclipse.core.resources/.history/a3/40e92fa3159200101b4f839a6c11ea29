@@ -1,0 +1,29 @@
+package com.practice.spring.mydiaryrestapi.controllers;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import com.practice.spring.mydiaryrestapi.entities.User;
+import com.practice.spring.mydiaryrestapi.services.UserService;
+
+@Controller
+public class UserController {
+	@Autowired
+	private UserService userService;
+
+	public UserService getUserService() {
+		return userService;
+	}
+
+	public void setUserService(UserService userService) {
+		this.userService = userService;
+	}
+	
+	@GetMapping("/users/")
+	public List<User> findALlUsers(){
+		
+	}
+}

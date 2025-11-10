@@ -1,0 +1,11 @@
+package com.practice.spring.mydiaryrestapi.entities;
+
+import org.springframework.stereotype.Controller;
+
+import jakarta.persistence.Table;
+
+@Controller
+@Table(name = "users")
+public class User {
+
+}

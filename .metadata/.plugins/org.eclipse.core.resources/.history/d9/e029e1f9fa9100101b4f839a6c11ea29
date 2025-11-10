@@ -1,0 +1,14 @@
+package com.practice.spring.mydiaryrestapi.controllers;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.practice.spring.mydiaryrestapi.entities.Entry;
+
+@RestController
+public class EntryController {
+	@GetMapping("/entries/")
+	public Entry getEntries() {
+		
+	}
+}

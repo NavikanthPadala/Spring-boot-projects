@@ -1,0 +1,33 @@
+package com.practice.jwt.model;
+
+import java.util.Date;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+
+public class UsersJwtImpl {
+
+	String secretKey="navikanth12345hnajiloeikhjfjjbdhjllfoupiokdjdkdkddddddddddddddddddddddd";
+	
+	//token generation
+	public String getUserToken(UserLogin user) {
+	
+		return Jwts
+		.builder()
+		.subject(user.getUsername())
+		.issuer("navikanth_org")
+		.issuedAt(new Date(System.currentTimeMillis()))
+		.expiration(new Date(System.currentTimeMillis()+60000))
+		.signWith(Keys.hmacShaKeyFor(secretKey.getBytes()))
+		.compact();
+	}
+
+	public void isTokenValid(String token) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	//token validation
+	
+
+}

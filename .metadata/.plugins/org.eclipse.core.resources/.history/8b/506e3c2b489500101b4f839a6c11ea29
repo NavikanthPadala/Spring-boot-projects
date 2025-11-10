@@ -1,0 +1,14 @@
+spring.application.name=gatewayservice
+
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+
+
+server.port=8098
+
+spring.cloud.gateway.routes[0].id=patientGateWay
+spring.cloud.gateway.routes[0].uri=lb://patientregistrationservice
+spring.cloud.gateway.routes[0].predicates[0]=Path=/patientregistration/patients/**
+
+spring.cloud.gateway.routes[1].id=
+spring.cloud.gateway.routes[1].uri=
+spring.cloud.gateway.routes[1].predicates[0]=

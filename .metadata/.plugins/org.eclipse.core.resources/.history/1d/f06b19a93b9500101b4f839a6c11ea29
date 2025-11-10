@@ -1,0 +1,10 @@
+package com.practice.springcloud.restclient;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@FeignClient("patientregistrationservice")
+public interface PatientRestclient {
+	@GetMapping("/patientregistration/patients/{id}")
+	public Patient getPatientDetails(long id);
+}

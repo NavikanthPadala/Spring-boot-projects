@@ -1,0 +1,17 @@
+package com.practice.springcloud.services;
+
+import java.util.List;
+
+import com.practice.springcloud.entities.Doctor;
+import com.practice.springcloud.entities.Patient;
+
+
+public interface DoctorService {
+	public Doctor save(Doctor doctor);
+	public Doctor update(Doctor doctor);
+	public void delete(Doctor doctor);
+	public Doctor findById(Long id);
+	public List<Doctor> findAll();
+	public List<Patient> findByPatientid(Long patientid);
+	public Doctor findByDoctorname(String doctorname);
+}

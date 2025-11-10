@@ -1,0 +1,14 @@
+package com.practice.spring.mydiaryrestapi.services;
+
+import java.util.List;
+
+import com.practice.spring.mydiaryrestapi.entities.User;
+
+public interface UserService {
+	public User saveEmp(User user);
+	public User updateEmp(User user);
+	public void deleteEmp(User user);
+	public User findByIdEmp(Long id);
+	public List<User> findAllEmp();
+	public User findByUsername(String username);
+}

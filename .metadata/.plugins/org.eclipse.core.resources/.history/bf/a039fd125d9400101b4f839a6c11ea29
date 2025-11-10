@@ -1,0 +1,5 @@
+package com.practice.jwt.entities;
+
+public class Users {
+
+}

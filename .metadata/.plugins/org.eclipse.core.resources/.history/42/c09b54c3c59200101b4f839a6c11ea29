@@ -1,0 +1,12 @@
+package com.practice.spring.mydiaryrestapi.security;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+
+@Configuration
+public class SecurityConfig {
+	public InMemoryUserDetailsManager userDetailsUDM() {
+		InMemoryUserDetailsManager imudm= new InMemoryUserDetailsManager();
+		return imudm;
+	}
+}

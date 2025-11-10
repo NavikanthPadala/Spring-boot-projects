@@ -1,0 +1,12 @@
+package com.practice.springcloud.repositories;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.practice.springcloud.entities.Doctor;
+import com.practice.springcloud.entities.Patient;
+
+public interface DoctorRepository extends JpaRepository<Doctor, Long> {
+	public List<Patient> findByPatientid(Long patientId);
+}

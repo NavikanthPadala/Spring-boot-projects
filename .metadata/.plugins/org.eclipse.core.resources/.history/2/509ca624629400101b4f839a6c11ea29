@@ -1,0 +1,10 @@
+package com.practice.jwt.model;
+
+public class UsersJwtImpl {
+
+	public String getUserToken(UserLogin user) {
+	
+		return null;
+	}
+
+}

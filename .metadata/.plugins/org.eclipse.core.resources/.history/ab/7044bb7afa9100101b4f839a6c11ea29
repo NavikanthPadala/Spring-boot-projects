@@ -1,0 +1,59 @@
+package com.practice.spring.mydiaryrestapi.services;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.practice.spring.mydiaryrestapi.repositories.EntryRepository;
+
+
+@Service
+public class EntryServiceImpl implements EntryService {
+
+	@Autowired
+	private EntryRepository entryRepository;
+
+	public EntryRepository getEntryRepository() {
+		return entryRepository;
+	}
+
+	public void setEntryRepository(EntryRepository entryRepository) {
+		this.entryRepository = entryRepository;
+	}
+
+	@Override
+	public void saveEmp(Entries entries) {
+		entryRepository.save(entries);
+	}
+
+	@Override
+	public void updateEmp(Entries entries) {
+		entryRepository.save(entries);
+		
+	}
+
+	@Override
+	public void deleteEmp(Entries entries) {
+		entryRepository.delete(entries);
+		
+	}
+
+	@Override
+	public Entries findById(Long id) {
+		return entryRepository.findById(id).get();
+	}
+
+	@Override
+	public List<Entries> findAll() {
+		return entryRepository.findAll();
+	}
+
+	@Override
+	public List<Entries> findByUserId(Long userId) {
+		
+		return entryRepository.findByUserid(userId);
+	}
+
+}

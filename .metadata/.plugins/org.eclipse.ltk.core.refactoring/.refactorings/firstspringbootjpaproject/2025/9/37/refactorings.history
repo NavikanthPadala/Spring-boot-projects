@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;firstspringbootjpaproject/src/main/webapp/WEB-INF/jsp/home.sjp&apos; to &apos;home.jsp&apos;" description="Rename resource &apos;home.sjp&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/webapp/WEB-INF/jsp/home.sjp" name="home.jsp" stamp="1757515037434" updateReferences="true"/>
+</session>

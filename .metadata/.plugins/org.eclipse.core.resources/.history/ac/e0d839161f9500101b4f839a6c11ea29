@@ -1,0 +1,9 @@
+package com.practice.springcloud.repositories;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.practice.springcloud.entities.Doctor;
+
+public interface DoctorRepository extends JpaRepository<Doctor, Long> {
+
+}

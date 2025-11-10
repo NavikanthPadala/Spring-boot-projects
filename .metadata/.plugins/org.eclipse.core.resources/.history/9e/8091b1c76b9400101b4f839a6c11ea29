@@ -1,0 +1,23 @@
+package com.practice.jwt.model;
+
+import java.util.Date;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+
+public class UsersJwtImpl {
+
+	String secretKey="navikanth12345hnajiloeikhjfjjbdhjllfoupiokdjdkdkddddddddddddddddddddddd";
+	public String getUserToken(UserLogin user) {
+	
+		return Jwts
+		.builder()
+		.subject(user.getUsername())
+		.issuer("navikanth_org")
+		.issuedAt(new Date(System.currentTimeMillis()))
+		.expiration(new Date(System.currentTimeMillis()+60000))
+		.signWith(Keys.hmacShaKeyFor(secretKey.getBytes()))
+		.compact();
+	}
+
+}

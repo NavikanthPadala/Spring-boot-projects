@@ -1,0 +1,10 @@
+spring.application.name=patientregistration
+
+spring.jpa.database=mysql
+
+spring.datasource.url=jdbc:mysql://localhost/hosp1
+spring.datasource.username=root
+spring.datasource.password=root
+
+spring.jpa.show-sql=true
+server.servlet.context-path=/hosp1

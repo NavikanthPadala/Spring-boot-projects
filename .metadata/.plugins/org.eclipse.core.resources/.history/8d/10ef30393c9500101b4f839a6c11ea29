@@ -1,0 +1,5 @@
+package com.practice.springcloud.dto;
+
+public class Patient {
+
+}
